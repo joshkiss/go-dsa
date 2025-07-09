@@ -24,6 +24,10 @@ func main() {
 	fmt.Println("front: ", f, ", back: ", b)
 	my_deque.Traverse()
 
+	var s = "hello, world!"
+	fmt.Println(s)
+	fmt.Println("reversed: ", ReverseString(s))
+
 }
 
 // parentheses checking using stack
