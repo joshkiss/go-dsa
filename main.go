@@ -2,8 +2,8 @@ package main
 
 import (
 	"dsa/linkedlist"
+	"dsa/lru"
 	"dsa/queue"
-	dq "dsa/queue/linklistimplementation"
 	"dsa/stack"
 	"fmt"
 )
@@ -11,22 +11,38 @@ import (
 type T any
 
 func main() {
-	var my_deque *dq.ListDeque = dq.New()
+	// var my_deque *dq.ListDeque = dq.New()
 
-	my_deque.PushFront(10)
-	my_deque.PushFront(90)
-	my_deque.PushFront(53)
-	my_deque.Traverse()
-	my_deque.PushBack(81)
-	my_deque.Traverse()
-	f, _ := my_deque.PopFront()
-	b, _ := my_deque.PopBack()
-	fmt.Println("front: ", f, ", back: ", b)
-	my_deque.Traverse()
+	// my_deque.PushFront(10)
+	// my_deque.PushFront(90)
+	// my_deque.PushFront(53)
+	// my_deque.Traverse()
+	// my_deque.PushBack(81)
+	// my_deque.Traverse()
+	// f, _ := my_deque.PopFront()
+	// b, _ := my_deque.PopBack()
+	// fmt.Println("front: ", f, ", back: ", b)
+	// my_deque.Traverse()
 
-	var s = "hello, world!"
-	fmt.Println(s)
-	fmt.Println("reversed: ", ReverseString(s))
+	// var s = "hello, world!"
+	// fmt.Println(s)
+	// fmt.Println("reversed: ", MyReverseString(s))
+
+	// fmt.Println(twoStackQueue())
+	LRU := lru.Constructor(3)
+	LRU.Put(1, 10)
+	LRU.Put(2, 17)
+	LRU.Put(3, 25)
+
+	for k := range 5 {
+		fmt.Println(k, " : ", LRU.Get(k))
+	}
+
+	LRU.Put(4, 90)
+
+	for k := range 5 {
+		fmt.Println(k, " : ", LRU.Get(k))
+	}
 
 }
 

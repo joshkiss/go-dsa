@@ -11,7 +11,7 @@ import ll "dsa/linkedlist"
 type node ll.DoubleNode
 type DQ ll.DoublyLinkedList
 */
-type T int
+type T any
 
 type Node struct {
 	value T
@@ -116,6 +116,15 @@ func New() *ListDeque {
 		back:  nil,
 		size:  0,
 	}
+}
+
+func (d *ListDeque) Print() {
+	current := d.front
+	for current != nil {
+		fmt.Printf("%v -> ", current.value)
+		current = current.next
+	}
+	fmt.Println("nil\n")
 }
 
 // go's built in doubly linked list efficiently implemenrts

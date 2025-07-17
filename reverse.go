@@ -1,5 +1,9 @@
 package main
 
+import (
+	lli "dsa/queue/linklistimplementation"
+)
+
 type mystack struct {
 	items []rune
 }
@@ -29,5 +33,17 @@ func ReverseString(s string) string {
 		reversed = append(reversed, c)
 	}
 
+	return string(reversed)
+}
+
+func MyReverseString(s string) string {
+	stack := &lli.ListDeque{}
+	for _, char := range s {
+		stack.PushFront(char)
+	}
+	var reversed []rune
+	for ch, ok := stack.PopFront(); ok; ch, ok = stack.PopFront() {
+		reversed = append(reversed, ch.(rune))
+	}
 	return string(reversed)
 }
