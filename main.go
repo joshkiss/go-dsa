@@ -39,8 +39,9 @@ func main() {
 	}
 
 	LRU.Put(4, 90)
+	LRU.Put(6, 43)
 
-	for k := range 5 {
+	for k := range 7 {
 		fmt.Println(k, " : ", LRU.Get(k))
 	}
 

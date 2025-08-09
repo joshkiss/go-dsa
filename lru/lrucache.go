@@ -24,6 +24,7 @@ func Constructor(capacity int) LRUCache {
 	}
 }
 
+// O(1) for get and put operations
 func (this *LRUCache) Get(key int) int {
 	if node, exists := this.cache[key]; exists {
 		this.moveToFront(node)
